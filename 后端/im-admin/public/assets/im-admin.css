@@ -147,3 +147,20 @@ a:hover { color: var(--im-primary-dark); }
 .im-kv dd { margin: 0; word-break: break-all; }
 .im-section-title { font-size: 13px; font-weight: 700; color: var(--im-text-2); margin: 20px 0 8px; }
 .im-pagination-note { margin-top: 10px; color: var(--im-text-3); font-size: 12px; }
+
+/* 独立登录页（/im-admin/login） */
+.im-body-full { background: var(--im-bg); }
+.im-main-full { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.im-login-wrap { width: 100%; display: flex; justify-content: center; }
+.im-login-card { width: 100%; max-width: 400px; background: var(--im-card); border: 1px solid var(--im-line); border-radius: 16px; box-shadow: var(--im-shadow); padding: 28px 26px; }
+.im-login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.im-login-name { font-size: 19px; font-weight: 700; color: var(--im-text); }
+.im-login-sub { font-size: 12px; color: var(--im-text-3); margin-top: 2px; }
+.im-login-label { display: block; font-size: 12px; color: var(--im-text-2); margin: 12px 0 6px; }
+.im-login-input { width: 100%; height: 40px; border: 1px solid var(--im-line); border-radius: 8px; padding: 0 12px; font-size: 14px; color: var(--im-text); background: #fff; outline: none; }
+.im-login-input:focus { border-color: var(--im-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+.im-login-btn { width: 100%; height: 40px; margin-top: 20px; border: 0; border-radius: 8px; background: var(--im-primary); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.im-login-btn:hover { background: var(--im-primary-dark); }
+.im-login-tip { margin: 14px 0 0; font-size: 12px; color: var(--im-text-3); line-height: 1.6; }
+.im-logout { border: 0; background: transparent; color: var(--im-text-2); font-size: 13px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.im-logout:hover { background: var(--im-bg); color: var(--im-text); }

@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->alias([
             'admin.auth' => AdminAuth::class,
+            'im.admin' => \App\Http\Middleware\ImAdminAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
