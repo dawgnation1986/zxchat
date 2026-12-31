@@ -212,6 +212,7 @@ D:/ZXChat
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-31 | GitHub 仓库 dawgnation1986/zxchat 上线；Android Release CI 通过，v1.0.0 Release 已发布（zxchat-1.0.0.apk 76.6MB + 源码 zip + release.json 镜像清单）；管理端新 IM 控制台 /admin/im 上线（9 面板 + 冒烟通过）；部署改为无 Docker（systemd 脚本 工具/deploy/deploy.sh） |
 | 2026-12-31 | 客户端依赖已装入 D 盘项目（yarn）；补 `babel.config.js` alias + 根 `app/_layout.tsx`；tsc 新文件 0 错、`expo export` Metro 打包通过（16.4MB hbc）；Composer 装到 `工具/composer`，`im-admin` vendor 已装（Laravel 12.77） |
 | 2026-12-31 | M1 剩余项全部完成（群管理/文件助手 TTL/转账/朋友圈/会话偏好/内部接口）+ 冒烟 32 项通过；客户端 IM 适配层与新页面；发布脚本 + 镜像代理更新清单；见 `代码包/M1-联调记录.md` |
 | 2026-12-31 | 完整拷贝 Echox 客户端全量源码 + PHP API + 旧 WS 到 D:/ZXChat；im-server 编写 M1 核心（鉴权/配置/实时/消息/网关）并通过类型检查与启动冒烟； |
