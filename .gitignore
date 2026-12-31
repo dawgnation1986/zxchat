@@ -43,3 +43,7 @@ Thumbs.db
 
 # WorkBuddy 本地记忆/缓存
 .workbuddy/
+
+# Laravel 运行缓存
+**/storage/framework/
+**/storage/logs/

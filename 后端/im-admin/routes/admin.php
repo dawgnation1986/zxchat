@@ -181,4 +181,23 @@ Route::prefix('admin')->middleware('admin.auth')->name('admin.')->group(function
     Route::post('/roles/{id}/delete', [SystemController::class, 'roleDelete'])->name('roles.delete')->whereNumber('id');
 
     Route::get('/logs', [SystemController::class, 'logs'])->name('logs');
+
+    // ZXChat IM 控制台（新 UI 重做）
+    Route::prefix('im')->name('im.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\ImController::class, 'overview'])->name('overview');
+        Route::get('/config', [\App\Http\Controllers\Admin\ImController::class, 'config'])->name('config');
+        Route::post('/config', [\App\Http\Controllers\Admin\ImController::class, 'configSave'])->name('config.save');
+        Route::get('/groups', [\App\Http\Controllers\Admin\ImController::class, 'groups'])->name('groups');
+        Route::get('/groups/{id}', [\App\Http\Controllers\Admin\ImController::class, 'groupShow'])->whereNumber('id')->name('groups.show');
+        Route::post('/groups/{id}/action', [\App\Http\Controllers\Admin\ImController::class, 'groupAction'])->whereNumber('id')->name('groups.action');
+        Route::get('/transfers', [\App\Http\Controllers\Admin\ImController::class, 'transfers'])->name('transfers');
+        Route::get('/redpackets', [\App\Http\Controllers\Admin\ImController::class, 'redpackets'])->name('redpackets');
+        Route::get('/gifts', [\App\Http\Controllers\Admin\ImController::class, 'gifts'])->name('gifts');
+        Route::get('/calls', [\App\Http\Controllers\Admin\ImController::class, 'calls'])->name('calls');
+        Route::get('/moments', [\App\Http\Controllers\Admin\ImController::class, 'moments'])->name('moments');
+        Route::post('/moments/{id}/delete', [\App\Http\Controllers\Admin\ImController::class, 'momentDelete'])->whereNumber('id')->name('moments.delete');
+        Route::post('/moments/{id}/restore', [\App\Http\Controllers\Admin\ImController::class, 'momentRestore'])->whereNumber('id')->name('moments.restore');
+        Route::get('/files', [\App\Http\Controllers\Admin\ImController::class, 'files'])->name('files');
+        Route::post('/files/cleanup', [\App\Http\Controllers\Admin\ImController::class, 'filesCleanup'])->name('files.cleanup');
+    });
 });
