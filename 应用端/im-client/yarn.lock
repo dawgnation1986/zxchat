@@ -2918,20 +2918,6 @@
   resolved "https://registry.npmmirror.com/@types/qs/-/qs-6.15.1.tgz#8606884272c63f0db96986bd3548650d8a9388bf"
   integrity sha512-GZHUBZR9hckSUhrxmp1nG6NwdpM9fCunJwyThLW1X3AyHgd9IlHb6VANpQQqDr2o/qQp6McZ3y/IA2rVzKzSbw==
 
-"@types/react-test-renderer@^19.1.0":
-  version "19.3.1"
-  resolved "https://registry.npmmirror.com/@types/react-test-renderer/-/react-test-renderer-19.3.1.tgz#503fc01c38fea541cd979dfe7322cd8f46486ec4"
-  integrity sha512-9AwMfeBOcXsN5kC4oAauNTOKEwqLHtc69tkJC2CihQ5fCELDwzfQvookvtyaxm6i+vc5LLD0V5OLB8arzY8Smw==
-  dependencies:
-    "@types/react" "*"
-
-"@types/react@*":
-  version "19.3.4"
-  resolved "https://registry.npmmirror.com/@types/react/-/react-19.3.4.tgz#882a2b342cabbe05d451dad63be6d55bce579c2f"
-  integrity sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==
-  dependencies:
-    csstype "^3.2.2"
-
 "@types/react@~18.2.14":
   version "18.2.79"
   resolved "https://registry.npmmirror.com/@types/react/-/react-18.2.79.tgz#c40efb4f255711f554d47b449f796d1c7756d865"
@@ -4543,7 +4529,7 @@ csso@^5.0.5:
   dependencies:
     css-tree "~2.2.0"
 
-csstype@^3.0.2, csstype@^3.2.2:
+csstype@^3.0.2:
   version "3.2.4"
   resolved "https://registry.npmmirror.com/csstype/-/csstype-3.2.4.tgz#e3c565add00793c36f089cc14b70d04d784daa19"
   integrity sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==
@@ -9900,17 +9886,7 @@ react-native-fast-image@^8.6.3:
   resolved "https://registry.npmmirror.com/react-native-fast-image/-/react-native-fast-image-8.31.2.tgz#95313a8c1e1480427c1e9eb228d36c8814b13985"
   integrity sha512-LYg6sStLfiM8WDqM20Iio7TJ9im9Qlwdc3Agm6aB7XF4IBxqO0iEaNomsFO5t7t/Ah5bPT9leJYyEdcHM00o2w==
 
-react-native-gesture-handler@^2.4.2:
-  version "2.33.1"
-  resolved "https://registry.npmmirror.com/react-native-gesture-handler/-/react-native-gesture-handler-2.33.1.tgz#8e75db5af0199a32e4a4b0c4df7e5c5c0a8596d2"
-  integrity sha512-oSRHDhvPGR7jVpnTfLHEPHLzfymBH3eMa65YuvgzzbIne+G0gx38HP6bK3+ufnf+z4oCHdefZMaI+RUIgIP1DQ==
-  dependencies:
-    "@egjs/hammerjs" "^2.0.17"
-    "@types/react-test-renderer" "^19.1.0"
-    hoist-non-react-statics "^3.3.0"
-    invariant "^2.2.4"
-
-react-native-gesture-handler@~2.12.0:
+react-native-gesture-handler@2.12.1, react-native-gesture-handler@^2.4.2, react-native-gesture-handler@~2.12.0:
   version "2.12.1"
   resolved "https://registry.npmmirror.com/react-native-gesture-handler/-/react-native-gesture-handler-2.12.1.tgz#f11a99fb95169810c6886fad5efa01a17fd81660"
   integrity sha512-deqh36bw82CFUV9EC4tTo2PP1i9HfCOORGS3Zmv71UYhEZEHkzZv18IZNPB+2Awzj45vLIidZxGYGFxHlDSQ5A==

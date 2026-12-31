@@ -104,5 +104,8 @@
     "babel-preset-expo": "^9.5.0",
     "i18next-scanner": "^4.4.0"
   },
-  "private": true
+  "private": true,
+  "resolutions": {
+    "react-native-gesture-handler": "2.12.1"
+  }
 }
