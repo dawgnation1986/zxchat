@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "ZXChat",
+    "slug": "zxchat",
+    "version": "1.0.0",
+    "scheme": "zxchat",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.zxchat.app",
+      "permissions": [
+        "INTERNET",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ],
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.zxchat.app",
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withCleartext"
+    ],
+    "extra": {
+      "apiDomain": "http://127.0.0.1:3001"
+    }
+  }
+}
