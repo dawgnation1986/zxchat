@@ -319,6 +319,14 @@ export function emitAck<T = any>(event: string, payload: any, timeoutMs = 8000):
 
 /* ------------------------------------------------------------ API：账号 / 配置 */
 
+/** 账号密码登录（公开接口）→ 返回 token 与用户信息 */
+export const apiLogin = (username: string, password: string) =>
+  imFetch<{ token: string; user: ImUser }>("/api/im/auth/login", { method: "POST", body: { username, password } });
+
+/** 注册并自动登录（公开接口） */
+export const apiRegister = (username: string, password: string, nickname?: string) =>
+  imFetch<{ token: string; user: ImUser }>("/api/im/auth/register", { method: "POST", body: { username, password, nickname } });
+
 export const apiConfig = () => imFetch<{ config: Record<string, any> }>("/api/im/config");
 export const apiMe = () => imFetch<{ user: ImUser & { balance: number; coin: number; pay_password_set: boolean } }>("/api/im/me");
 export const apiFriends = () => imFetch<{ list: ImUser[] }>("/api/im/friends");

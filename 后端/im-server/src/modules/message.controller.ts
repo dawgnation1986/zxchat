@@ -22,6 +22,20 @@ export class MessageController {
     return ok({ config: await this.config.getClientConfig() });
   }
 
+  /** 账号密码登录（公开）：返回 token，客户端用 token 连 Socket.IO / REST */
+  @Post('auth/login')
+  async login(@Body() body: any) {
+    const res = await this.auth.loginPassword(String(body?.username ?? body?.account ?? ''), String(body?.password ?? ''));
+    return ok(res, '登录成功');
+  }
+
+  /** 注册并自动登录（公开） */
+  @Post('auth/register')
+  async register(@Body() body: any) {
+    const res = await this.auth.register(String(body?.username ?? body?.account ?? ''), String(body?.password ?? ''), body?.nickname);
+    return ok(res, '注册成功');
+  }
+
   @Get('me')
   @UseGuards(AuthGuard)
   async me(@CurrentUid() uid: number) {

@@ -82,7 +82,7 @@ jobs:
         working-directory: 应用端/im-client/android
         env:
           # 构建期默认服务器地址（安装后可在登录页修改）；可用仓库 Variables 覆盖
-          EXPO_PUBLIC_API_DOMAIN: ${{ vars.EXPO_PUBLIC_API_DOMAIN || 'http://127.0.0.1:3001' }}
+          EXPO_PUBLIC_API_DOMAIN: ${{ vars.EXPO_PUBLIC_API_DOMAIN || 'https://stylish-fax-ensemble-lending.trycloudflare.com' }}
           # App 内更新清单：镜像优先，镜像失败 updater 会自动回退 GitHub 直连
           EXPO_PUBLIC_UPDATE_MANIFEST_URL: https://ghproxy.net/https://github.com/${{ github.repository }}/releases/latest/download/release.json
           EXPO_PUBLIC_UPDATE_MIRROR_BASE: https://ghproxy.net/
