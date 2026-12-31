@@ -1,49 +1,74 @@
-# 部署 · ZXChat IM Kit
+# 部署 · ZXChat IM Kit（不用 Docker：Node + systemd + 现有 MySQL/Redis + Nginx）
 
-三种方式，任选其一；前台（客户端 APK）装好后在**登录页填服务器地址**即可切换后端，不用重新打包。
+前台 APK 装好后，在**登录页填「服务器地址」**即可切换后端（`http://服务器IP:3001` 或 https 域名），不用重新打包。
 
-## 方式 A：Docker Compose（最省事，推荐）
+## 一、前置
 
-服务器装好 Docker 后，在仓库根目录：
+- Node.js 20+（推荐 22）、MySQL 5.7+/8（已有 Echox 库可直接复用，不需要新建库）、可选 Redis 7（没有也能跑，自动降级为进程内定时任务）
+- 一台服务器 + 域名（可选，走 https 时用）
 
-```bash
-docker compose -f 工具/deploy/docker-compose.yml up -d --build
-curl http://127.0.0.1:3001/healthz          # {"ok":true,...}
-# 可选：导入演示账号（demo_a / demo_b，token 见 后端/database/seed_demo.sql 头部注释）
-docker compose -f 工具/deploy/docker-compose.yml exec -T mysql \
-  sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" echox' < 后端/database/seed_demo.sql
-```
+## 二、一键脚本（推荐）
 
-- 自动完成：MySQL 8 建库 `echox` 并导入 `schema.sql` → im-server 容器启动前跑幂等 `scripts/migrate.js`（建表/加列/写 `im_config` 默认值）→ Redis 7 供 BullMQ 与 Socket.IO 使用。
-- 需要改的变量（在 `工具/deploy/.env` 或 compose 同级目录 `.env`）：`MYSQL_PASSWORD`、`IM_INTERNAL_SECRET`、`APP_BASE_URL`（对外访问地址，文件下载链接用它）。
-- 文件上传落在 `uploads_data` 卷；备份它 + MySQL 即可。
-- 客户端连：`http://<服务器IP或域名>:3001`。
-
-## 方式 B：已有服务器（宝塔 / systemd + 现有 MySQL / PHP 环境）
-
-1. 上传仓库到 `/opt/zxchat`；数据库把 `后端/database/schema.sql`（新库）或直接跑 im-server 迁移（已有 Echox 库）：`cd /opt/zxchat/后端/im-server && npm ci && npm run migrate`
-2. 配置 `/opt/zxchat/后端/im-server/.env`（参考 `.env.example`）：`DATABASE_URL`、`REDIS_URL`（可选，留空用进程内定时任务）、`IM_INTERNAL_SECRET`、`UPLOAD_DIR`、`APP_BASE_URL`
-3. `npm run build && systemctl enable --now im-server`（unit 模板：`工具/deploy/im-server.service`，改一下 `WorkingDirectory`）
-4. Nginx 把 `/api/im/`、`/socket.io/`、`/uploads/`、`/healthz` 反代到 `127.0.0.1:3001`（模板：`工具/deploy/nginx-im.conf`）
-5. 可选：`mysql ... < 后端/database/seed_demo.sql` 导入演示账号
-
-## 方式 C：本地开发
+仓库传到服务器后（例如 `/opt/zxchat`）：
 
 ```bash
-cd 后端/im-server && npm ci && npm run migrate && npm run start:dev    # :3001
-cd 应用端/im-client && yarn install && npx expo start                   # 客户端
+cd /opt/zxchat/后端/im-server
+cp .env.example .env && vi .env        # 必改：DATABASE_URL、IM_INTERNAL_SECRET、APP_BASE_URL、UPLOAD_DIR
+
+# 回到仓库根目录执行（root）：
+cd /opt/zxchat
+sudo APP_DIR=/opt/zxchat bash 工具/deploy/deploy.sh
 ```
 
-## 客户端安装与 App 内更新
+`deploy.sh` 做的事：检查 Node → `npm ci` → `npm run migrate`（幂等建表/加列/写入 `im_config` 默认值）→ `npm run build` → 生成并启动 systemd 服务 `zxchat-im` → 放置 Nginx 片段到 `/etc/nginx/snippets/zxchat-im.conf` 并提示 include。
+可选环境变量：`SEED_DEMO=1`（导入演示账号）、`PORT=3001`、`SERVICE_NAME=zxchat-im`。
 
-- 下载地址（Release 页）：`https://github.com/dawgnation1986/zxchat/releases`
-- 镜像下载（如果 GitHub 慢）：在资产地址前加 `https://ghproxy.net/`，例如
+验证：
+
+```bash
+curl http://127.0.0.1:3001/healthz      # {"ok":true,...}
+systemctl status zxchat-im
+```
+
+## 三、手工步骤（等价）
+
+```bash
+cd /opt/zxchat/后端/im-server
+npm ci                      # 或 yarn install
+npm run migrate             # 幂等：建 im_config/im_files/transfers/moments + 消息表扩展列 + 种子配置
+npm run build
+cp ../../工具/deploy/im-server.service /etc/systemd/system/zxchat-im.service   # 按实际目录/用户改
+systemctl daemon-reload && systemctl enable --now zxchat-im
+```
+
+Nginx（宝塔：网站配置里 include 片段，或把 `工具/deploy/nginx-im.conf` 内容贴进 `server {}`）：
+`/api/im/`、`/socket.io/`（WebSocket 升级）、`/uploads/`、`/healthz` → `127.0.0.1:3001`。
+带 https 时记得把 `APP_BASE_URL` 改成 `https://你的域名`（文件下载链接用它）。
+
+### 可选：演示账号
+
+```bash
+mysql -h127.0.0.1 -u用户 -p echox < 后端/database/seed_demo.sql
+```
+登录 token 写在 `seed_demo.sql` 头部注释里（demo_a / demo_b，互相关注=好友）。
+新装空库：先导入 `后端/database/schema.sql` 再 `npm run migrate`；已有 Echox 库只跑 `npm run migrate` 即可。
+
+## 四、配置项（`im_config`，后台/内部接口可热改）
+
+`IM_INTERNAL_SECRET` 用来调 im-server 内部接口：
+
+```bash
+curl -X POST http://127.0.0.1:3001/api/im/internal/config/set \
+  -H "X-IM-Internal-Secret: $IM_INTERNAL_SECRET" -H "Content-Type: application/json" \
+  -d '{"k":"im.file.ttl_days","v":"3"}'
+```
+
+常用键：`im.file.ttl_days`（文件保留天数，默认 3，0=永久）、`im.file.max_mb`、`im.transfer.expire_hours`、`im.message.recall_seconds`、`im.feature.*`（功能总开关）。
+
+## 五、客户端
+
+- 下载：`https://github.com/dawgnation1986/zxchat/releases`（初始版本 `v1.0.0` 的 `zxchat-1.0.0.apk`）
+- GitHub 慢时走镜像：资产地址前加 `https://ghproxy.net/`，如
   `https://ghproxy.net/https://github.com/dawgnation1986/zxchat/releases/download/v1.0.0/zxchat-1.0.0.apk`
-- 之后在 App「我的 → 检查更新」：拉取 `release.json`（镜像优先、失败回退 GitHub 直连）→ 打开 APK 下载（同样优先镜像）。
-- 发新版：给仓库打 tag（`git tag v1.0.1 && git push origin v1.0.1`）或手动跑 Actions → `Android Release`，流水线会构建 APK、打源码 zip、生成 `release.json` 并发布 Release。
-
-## 发版流水线（.github/workflows/android-release.yml）
-
-- 触发：push tag `v*` 或 Actions 里手动运行（填版本号）。
-- 步骤：Node 20 → JDK 17 → Android SDK/NDK 25.1 → `yarn install` → `expo prebuild --platform android` → `gradlew assembleRelease`（arm64-v8a + armeabi-v7a）→ `工具/release/release.js` 发布 Release（APK + 源码 zip + `release.json`，含镜像地址）。
-- 构建期注入：`EXPO_PUBLIC_UPDATE_MANIFEST_URL=https://ghproxy.net/https://github.com/<repo>/releases/latest/download/release.json`；`EXPO_PUBLIC_API_DOMAIN` 默认 `http://127.0.0.1:3001`（可在仓库 Variables 改，或装完在登录页改）。
+- App 内更新：「我的 → 检查更新」读 `release.json`（镜像优先，失败自动回退 GitHub 直连）→ 打开 APK 下载（同样镜像优先）。
+- 自己发版：`git tag v1.0.1 && git push origin v1.0.1` 或在 GitHub Actions 手动运行 `Android Release`。
