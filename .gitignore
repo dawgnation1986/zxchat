@@ -47,3 +47,7 @@ Thumbs.db
 # Laravel 运行缓存
 **/storage/framework/
 **/storage/logs/
+
+# 后台前端静态依赖（开源模板 Tabler，需要入库）
+!后端/im-admin/public/vendor/
+!后端/im-admin/public/vendor/**
