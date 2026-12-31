@@ -60,7 +60,8 @@ function run(cmd, args, opts = {}) {
 }
 
 async function gh(method, apiPath, body, extraHeaders = {}) {
-  const res = await fetch('https://api.github.com' + apiPath, {
+  const url = /^https?:\/\//.test(apiPath) ? apiPath : 'https://api.github.com' + apiPath;
+  const res = await fetch(url, {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
