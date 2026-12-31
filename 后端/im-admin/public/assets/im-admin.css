@@ -164,3 +164,41 @@ a:hover { color: var(--im-primary-dark); }
 .im-login-tip { margin: 14px 0 0; font-size: 12px; color: var(--im-text-3); line-height: 1.6; }
 .im-logout { border: 0; background: transparent; color: var(--im-text-2); font-size: 13px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
 .im-logout:hover { background: var(--im-bg); color: var(--im-text); }
+
+/* ===== 侧边栏布局（本地化 Bootstrap/Tabler 壳） ===== */
+.im-shell { display: flex; min-height: 100vh; }
+.im-sidebar {
+  width: 224px; flex: 0 0 224px; position: sticky; top: 0; align-self: flex-start; height: 100vh;
+  display: flex; flex-direction: column; background: #0F172A; color: #CBD5E1; overflow-y: auto;
+}
+.im-side-brand { display: flex; align-items: center; gap: 10px; padding: 18px 16px 14px; color: #fff; }
+.im-side-brand:hover { color: #fff; }
+.im-side-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.im-side-brand-text strong { font-size: 16px; letter-spacing: 0.01em; }
+.im-side-brand-text small { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+.im-side-nav { flex: 1; padding: 6px 10px 12px; }
+.im-side-group { font-size: 11px; color: #64748B; letter-spacing: 0.08em; padding: 14px 10px 6px; text-transform: uppercase; }
+.im-side-item { display: flex; align-items: center; gap: 9px; padding: 9px 10px; margin-bottom: 2px; border-radius: 8px; color: #CBD5E1; font-size: 13.5px; }
+.im-side-item:hover { background: rgba(148, 163, 184, 0.14); color: #fff; }
+.im-side-item.active { background: var(--im-primary); color: #fff; font-weight: 600; }
+.im-side-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.55; flex: 0 0 6px; }
+.im-side-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(148, 163, 184, 0.18); font-size: 12.5px; }
+.im-side-user { color: #E2E8F0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.im-side-foot .im-logout { color: #94A3B8; }
+.im-side-foot .im-logout:hover { background: rgba(148, 163, 184, 0.16); color: #fff; }
+.im-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.im-topbar { position: sticky; top: 0; z-index: 10; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; background: var(--im-card); border-bottom: 1px solid var(--im-line); }
+.im-topbar-title { font-size: 15px; font-weight: 700; color: var(--im-text); }
+.im-topbar-right { font-size: 12px; }
+.im-content .im-main { width: 100%; max-width: none; margin: 0; padding: 22px 24px 64px; }
+@media (max-width: 900px) {
+  .im-shell { flex-direction: column; }
+  .im-sidebar { width: 100%; flex: none; height: auto; position: static; flex-direction: row; align-items: center; overflow-x: auto; }
+  .im-side-brand { padding: 12px 14px; flex: 0 0 auto; }
+  .im-side-nav { display: flex; align-items: center; padding: 8px 6px; }
+  .im-side-group { display: none; }
+  .im-side-item { white-space: nowrap; margin-bottom: 0; }
+  .im-side-foot { border-top: 0; flex: 0 0 auto; padding: 10px 12px; }
+  .im-topbar { display: none; }
+  .im-content .im-main { padding: 16px 12px 48px; }
+}

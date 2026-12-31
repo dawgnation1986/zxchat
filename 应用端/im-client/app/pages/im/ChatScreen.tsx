@@ -403,7 +403,7 @@ export default function ChatScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: themeColor.bg2 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: themeColor.bg3 }}>
       <TopBar
         title={title}
         onBack={() => router.back()}
@@ -477,7 +477,7 @@ export default function ChatScreen() {
         ) : null}
 
         <View style={[styles.inputBar, { backgroundColor: themeColor.bg1, borderTopColor: themeColor.line2 }]}>
-          <Pressable onPress={() => setToolsOpen((v) => !v)} hitSlop={8} style={styles.plusBtn}>
+          <Pressable onPress={() => setToolsOpen((v) => !v)} hitSlop={8} style={[styles.plusBtn, { backgroundColor: themeColor.fill2 }]}>
             <Text style={{ color: themeColor.text4, fontSize: 22, lineHeight: 24 }}>＋</Text>
           </Pressable>
           <TextInput
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
   smallBtn: { borderRadius: 6, paddingHorizontal: 12, paddingVertical: 6 },
   smallBtnText: { color: "#fff", fontSize: 12, fontWeight: "600" },
   inputBar: { flexDirection: "row", alignItems: "flex-end", paddingHorizontal: 10, paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth },
-  plusBtn: { width: 32, height: 36, alignItems: "center", justifyContent: "center" },
+  plusBtn: { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", marginBottom: 1 },
   textInput: { flex: 1, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8, maxHeight: 110, fontSize: 15 },
   sendBtn: { marginLeft: 8, borderRadius: 8, paddingHorizontal: 14, height: 36, alignItems: "center", justifyContent: "center" },
   sendBtnText: { color: "#fff", fontSize: 14, fontWeight: "600" },

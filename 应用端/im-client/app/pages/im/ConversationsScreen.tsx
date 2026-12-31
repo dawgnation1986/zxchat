@@ -15,7 +15,7 @@ import { useRecoilState, useRecoilValue } from "recoil";
 import { useTheme } from "@/theme/useTheme";
 import { conversationsState } from "app/store/imStore";
 import { apiConversations, apiSetPrefs, formatTime, type ImConversation } from "@/utils/im";
-import { Avatar, Empty, TopBar } from "./ui";
+import { Avatar, Empty } from "./ui";
 
 export default function ConversationsScreen() {
   const { themeColor } = useTheme();
@@ -142,14 +142,12 @@ export default function ConversationsScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: themeColor.bg2 }}>
-      <TopBar
-        title="消息"
-        right={
-          <Pressable onPress={() => setMenuOpen((v) => !v)} hitSlop={10} style={{ paddingHorizontal: 6, paddingVertical: 4 }}>
-            <Text style={{ color: themeColor.text5, fontSize: 20, fontWeight: "600" }}>＋</Text>
-          </Pressable>
-        }
-      />
+      <View style={[styles.bigHeader, { backgroundColor: themeColor.bg1, borderBottomColor: themeColor.line2 }]}>
+        <Text style={[styles.bigTitle, { color: themeColor.text5 }]}>消息</Text>
+        <Pressable onPress={() => setMenuOpen((v) => !v)} hitSlop={10} style={[styles.plusBtn, { backgroundColor: themeColor.fill2 }]}>
+          <Text style={{ color: themeColor.text5, fontSize: 20, fontWeight: "600", lineHeight: 22 }}>＋</Text>
+        </Pressable>
+      </View>
       {menuOpen ? (
         <View style={[styles.menu, { backgroundColor: themeColor.bg1, borderColor: themeColor.line2 }]}>
           {quickActions.map((a) => (
@@ -179,6 +177,9 @@ export default function ConversationsScreen() {
 }
 
 const styles = StyleSheet.create({
+  bigHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth },
+  bigTitle: { fontSize: 24, fontWeight: "800", letterSpacing: 0.3 },
+  plusBtn: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   row: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: StyleSheet.hairlineWidth },
   name: { fontSize: 16, fontWeight: "600", maxWidth: 150 },
   tag: { fontSize: 10, borderRadius: 4, paddingHorizontal: 4, paddingVertical: 1, marginLeft: 6, overflow: "hidden" },
