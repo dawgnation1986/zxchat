@@ -1,0 +1,118 @@
+// ZXChat IM 数据模型草稿（与现有 Echox MySQL 兼容；迁移期可先按既有表名对齐）
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  nickname  String   @default("")
+  avatar    String   @default("")
+  status    Int      @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Token {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  token     String
+  expiresAt DateTime @map("expires_at")
+
+  @@map("tokens")
+}
+
+model ConversationPref {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  scene      String   @default("dm")
+  targetId   Int      @map("target_id")
+  pinned     Int      @default(0)
+  muted      Int      @default(0)
+  hidden     Int      @default(0)
+  unreadMark Int      @default(0) @map("unread_mark")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([userId, scene, targetId])
+  @@map("conversation_prefs")
+}
+
+model ChatGroup {
+  id           Int      @id @default(autoincrement())
+  name         String
+  avatar       String   @default("")
+  description  String   @default("")
+  notice       String   @default("")
+  ownerId      Int      @map("owner_id")
+  joinMode     Int      @default(0) @map("join_mode")
+  inviteCode   String   @map("invite_code")
+  maxMembers   Int      @default(200) @map("max_members")
+  fileQuotaMb  Int      @default(0) @map("file_quota_mb")
+  mutedAll     Int      @default(0) @map("muted_all")
+  status       Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("chat_groups")
+}
+
+model Transfer {
+  id         Int      @id @default(autoincrement())
+  fromId     Int      @map("from_id")
+  toId       Int      @map("to_id")
+  amount     Decimal  @db.Decimal(10, 2)
+  note       String   @default("")
+  status     String   @default("pending") // pending / accepted / refunded / expired
+  expiresAt  DateTime @map("expires_at")
+  acceptedAt DateTime? @map("accepted_at")
+  refundedAt DateTime? @map("refunded_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("transfers")
+}
+
+model Moment {
+  id         Int       @id @default(autoincrement())
+  userId     Int       @map("user_id")
+  content    String
+  images     String?
+  location   String    @default("")
+  visibility String    @default("friends")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  @@map("moments")
+}
+
+model ImFile {
+  id          Int       @id @default(autoincrement())
+  uploaderId  Int       @map("uploader_id")
+  scene       String    @default("assistant") // dm / group / assistant / moment
+  name        String
+  ext         String    @default("")
+  size        Int       @default(0)
+  path        String
+  mime        String    @default("")
+  expiresAt   DateTime? @map("expires_at")
+  expiredAt   DateTime? @map("expired_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([scene, expiresAt])
+  @@map("im_files")
+}
+
+model ImConfig {
+  k         String   @id
+  v         String?
+  group     String   @default("general")
+  type      String   @default("string")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("im_config")
+}

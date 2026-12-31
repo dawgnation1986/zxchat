@@ -1,0 +1,30 @@
+# ZXChat IM 本地/演示编排（可选；生产可只用 systemd + 已有 MySQL/Redis）
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: zxchat_root
+      MYSQL_DATABASE: zxchat
+      MYSQL_USER: zxchat
+      MYSQL_PASSWORD: zxchat_pass
+    ports: ["3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: ["redis_data:/data"]
+  im-server:
+    image: node:20-bookworm
+    working_dir: /app
+    volumes: ["../../后端/im-server:/app"]
+    command: sh -c "npm ci && npx prisma generate && npm run start:dev"
+    env_file: ["../../后端/im-server/.env"]
+    environment:
+      DATABASE_URL: mysql://zxchat:zxchat_pass@mysql:3306/zxchat
+      REDIS_URL: redis://redis:6379/0
+    ports: ["3001:3001"]
+    depends_on: [mysql, redis]
+volumes:
+  mysql_data:
+  redis_data:

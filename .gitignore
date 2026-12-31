@@ -1,0 +1,45 @@
+# 依赖 / 构建产物
+node_modules/
+**/node_modules/
+vendor/
+**/vendor/
+dist/
+**/dist/
+dist-check/
+.expo/
+.expo-shared/
+web-build/
+android/
+ios/
+*.hbc
+*.apk
+.gradle/
+build/
+**/build/
+
+# 环境变量与密钥
+.env
+**/.env
+**/.env.local
+**/.env.*.local
+!.env.example
+!**/.env.example
+
+# 运行时文件（上传/日志）
+**/storage/uploads/
+**/storage/logs/
+*.log
+*.pid
+
+# 本地缓存 / 临时 / 工具二进制
+缓存与其他临时文件/
+工具/composer/home/
+工具/composer/cache/
+工具/composer/composer.phar
+工具/yarn/package/
+*.zip
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 本地记忆/缓存
+.workbuddy/
